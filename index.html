@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>生日不该只有蛋糕，还有愿望与朋友 · 生日礼包</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" data-stage="gift">
+    <!-- Layer 1: Diagonal Starry Milky Way & Twinkling Stars -->
+    <canvas id="sky-canvas"></canvas>
+
+    <!-- Layer 2: Fireworks & 3D Point-Cloud Scene (8 Bears + Table + 2-Tier Cake + Reflection) -->
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- Layer 3: Stage 1 Ornate Gift Box ("您有一份礼包待签收") -->
+    <section id="gift-stage" class="gift-stage" aria-label="生日礼包签收">
+      <h1 id="gift-prompt" class="gift-prompt">您有一份礼包待签收</h1>
+
+      <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="点击拆开生日礼包">
+        <div class="gift-aura"></div>
+        <!-- High-detail Isometric Lace & Sapphire Wing Gift Box SVG matching original video -->
+        <svg class="gift-svg" viewBox="0 0 460 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Drop shadow -->
+            <filter id="boxShadow" x="-18%" y="-15%" width="136%" height="140%">
+              <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#050b1d" flood-opacity="0.78" />
+              <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#8abcf2" flood-opacity="0.22" />
+            </filter>
+            <filter id="gemGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="4.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <!-- Box Surfaces -->
+            <linearGradient id="lidTop" x1="110" y1="95" x2="365" y2="205" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f5f9fe" />
+              <stop offset="48%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#e3eef9" />
+            </linearGradient>
+            <linearGradient id="frontFace" x1="88" y1="185" x2="295" y2="315" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f3f6fb" />
+              <stop offset="55%" stop-color="#e8eef7" />
+              <stop offset="100%" stop-color="#dce5f2" />
+            </linearGradient>
+            <linearGradient id="rightFace" x1="292" y1="195" x2="388" y2="275" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#d7e3f1" />
+              <stop offset="100%" stop-color="#b8cbe2" />
+            </linearGradient>
+            <linearGradient id="lidFront" x1="82" y1="168" x2="298" y2="222" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#eef4fb" />
+              <stop offset="100%" stop-color="#d7e4f3" />
+            </linearGradient>
+            <linearGradient id="lidRight" x1="295" y1="175" x2="392" y2="150" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#cdddf0" />
+              <stop offset="100%" stop-color="#adc3de" />
+            </linearGradient>
+
+            <!-- Baby-Blue Silk Ribbons -->
+            <linearGradient id="silkBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d3e7fa" />
+              <stop offset="38%" stop-color="#9bc3e9" />
+              <stop offset="72%" stop-color="#7caad8" />
+              <stop offset="100%" stop-color="#b8d6f3" />
+            </linearGradient>
+            <linearGradient id="silkBlueDark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8cb7e2" />
+              <stop offset="55%" stop-color="#6293c6" />
+              <stop offset="100%" stop-color="#9ac2ea" />
+            </linearGradient>
+            <linearGradient id="silverTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="50%" stop-color="#cfdbea" />
+              <stop offset="100%" stop-color="#f7fbff" />
+            </linearGradient>
+
+            <!-- Sapphire Brooch -->
+            <radialGradient id="sapphireGem" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#8fd6ff" />
+              <stop offset="28%" stop-color="#1e78d6" />
+              <stop offset="68%" stop-color="#0a3c82" />
+              <stop offset="100%" stop-color="#041c47" />
+            </radialGradient>
+          </defs>
+
+          <g filter="url(#boxShadow)">
+            <!-- ================= BASE BOX BODY ================= -->
+            <!-- Front-Left Body Face -->
+            <polygon points="90,192 292,222 287,316 95,284" fill="url(#frontFace)" stroke="#cbd9eb" stroke-width="1" />
+            <!-- Right Body Face -->
+            <polygon points="292,222 378,154 370,242 287,316" fill="url(#rightFace)" stroke="#b3c6df" stroke-width="1" />
+
+            <!-- Horizontal Pastel-Blue Silk Band across Front & Right Body -->
+            <polygon points="92,224 290,255 289,272 93,240" fill="url(#silkBlue)" opacity="0.88" />
+            <polygon points="290,255 375,185 373,201 289,272" fill="url(#silkBlueDark)" opacity="0.85" />
+            <line x1="92" y1="224" x2="290" y2="255" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="3 2" />
+            <line x1="93" y1="240" x2="289" y2="272" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="3 2" />
+
+            <!-- Delicate White Lace Scallops & Pearl Swags on Front Body -->
+            <path d="M95,264 Q112,282 130,269 Q148,287 166,275 Q184,292 202,280 Q220,298 238,286 Q262,306 287,295"
+                  stroke="#ffffff" stroke-width="3" fill="none" opacity="0.92" />
+            <path d="M95,268 Q112,286 130,273 Q148,291 166,279 Q184,296 202,284 Q220,302 238,290 Q262,310 287,299"
+                  stroke="#b7cbe3" stroke-width="1" stroke-dasharray="2 2" fill="none" />
+            <!-- Pearl Chains -->
+            <path d="M112,228 Q138,262 166,236" stroke="#c0d3ea" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round" fill="none" />
+            <path d="M220,245 Q248,280 276,253" stroke="#c0d3ea" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round" fill="none" />
+            <!-- Lace Scallops on Right Body -->
+            <path d="M288,295 Q306,292 316,274 Q334,272 344,252 Q360,248 370,228"
+                  stroke="#f4f8fd" stroke-width="2.4" fill="none" opacity="0.8" />
+
+            <!-- Tiny Silver Stars & Hearts Embossed on Box -->
+            <g fill="#b5c9e2" opacity="0.85">
+              <circle cx="118" cy="256" r="1.8" />
+              <circle cx="152" cy="264" r="1.6" />
+              <circle cx="235" cy="276" r="2" />
+              <circle cx="266" cy="284" r="1.7" />
+              <path d="M214,273 c-2,-3 -6,-1 -5,2 c1,3 5,5 5,5 c0,0 4,-2 5,-5 c1,-3 -3,-5 -5,-2z" fill="none" stroke="#b3c7e0" stroke-width="1.2" />
+            </g>
+
+            <!-- Vertical Front Ribbon Column with Pearl Studs -->
+            <polygon points="175,204 205,209 203,303 174,298" fill="#f7fbff" stroke="#c5d7ec" stroke-width="1" />
+            <polygon points="180,205 200,208 198,302 179,299" fill="url(#silkBlue)" />
+            <g fill="#f8fcff">
+              <circle cx="190" cy="218" r="2.2" />
+              <circle cx="190" cy="234" r="2.2" />
+              <circle cx="189" cy="250" r="2.2" />
+              <circle cx="189" cy="266" r="2.2" />
+              <circle cx="188" cy="282" r="2.2" />
+              <circle cx="188" cy="295" r="2.0" />
+            </g>
+
+            <!-- Vertical Right-Side Ribbon Column -->
+            <polygon points="334,188 352,174 346,263 329,278" fill="url(#silkBlueDark)" opacity="0.92" />
+            <line x1="334" y1="188" x2="329" y2="278" stroke="#f5faff" stroke-width="1.3" stroke-dasharray="3 2" />
+            <line x1="352" y1="174" x2="346" y2="263" stroke="#f5faff" stroke-width="1.3" stroke-dasharray="3 2" />
+
+            <!-- ================= LID ================= -->
+            <!-- Lid Top Plane -->
+            <polygon points="154,104 384,128 295,198 82,168" fill="url(#lidTop)" stroke="#d7e5f5" stroke-width="1.2" />
+            <!-- Lid Front Rim -->
+            <polygon points="82,168 295,198 294,225 84,194" fill="url(#lidFront)" stroke="#c7d8ec" stroke-width="1" />
+            <!-- Lid Right Rim -->
+            <polygon points="295,198 384,128 381,154 294,225" fill="url(#lidRight)" stroke="#b3c8e2" stroke-width="1" />
+
+            <!-- Silver Stars Scattered on Lid -->
+            <g fill="#adc2dc" opacity="0.85">
+              <polygon points="118,154 120,158 125,158 121,161 122,165 118,163 114,165 115,161 111,158 116,158" />
+              <polygon points="282,178 284,182 288,182 285,185 286,189 282,186 278,189 279,185 276,182 280,182" />
+              <polygon points="335,142 337,145 341,145 338,147 339,151 335,149 332,151 333,147 330,145 334,145" />
+              <circle cx="104" cy="180" r="2" />
+              <circle cx="268" cy="208" r="2" />
+              <circle cx="298" cy="166" r="1.8" />
+            </g>
+
+            <!-- Cross Ribbons Over Lid -->
+            <!-- Left-to-Right Ribbon across Lid Top & Right Rim -->
+            <polygon points="122,126 355,152 338,166 106,138" fill="url(#silkBlue)" opacity="0.92" />
+            <polygon points="355,152 338,166 336,192 353,178" fill="url(#silkBlueDark)" />
+            <!-- Back-to-Front Ribbon across Lid Top & Front Rim -->
+            <polygon points="246,113 276,116 206,186 173,181" fill="#f7fbff" />
+            <polygon points="251,114 271,116 201,185 178,182" fill="url(#silkBlue)" />
+            <polygon points="173,181 206,186 205,213 174,208" fill="url(#silkBlue)" stroke="#f6fbff" stroke-width="1.2" />
+
+            <!-- ================= ANGEL WINGS & LACE RUFFLES ================= -->
+            <!-- Left Feather Wing -->
+            <g fill="#ffffff" stroke="#cfddef" stroke-width="1">
+              <ellipse cx="166" cy="136" rx="26" ry="8" transform="rotate(-16 166 136)" />
+              <ellipse cx="162" cy="145" rx="28" ry="8" transform="rotate(-8 162 145)" />
+              <ellipse cx="166" cy="154" rx="24" ry="7.5" transform="rotate(2 166 154)" />
+            </g>
+            <!-- Right Feather Wing -->
+            <g fill="#ffffff" stroke="#cfddef" stroke-width="1">
+              <ellipse cx="286" cy="136" rx="28" ry="8" transform="rotate(-18 286 136)" />
+              <ellipse cx="292" cy="146" rx="30" ry="8" transform="rotate(-10 292 146)" />
+              <ellipse cx="288" cy="156" rx="25" ry="7.5" transform="rotate(-2 288 156)" />
+              <ellipse cx="280" cy="164" rx="20" ry="6.5" transform="rotate(6 280 164)" />
+            </g>
+
+            <!-- ================= LAYERED SILK & SILVER BOW ================= -->
+            <!-- Hanging Ribbon Tails -->
+            <polygon points="212,148 145,196 162,193 170,210 225,156" fill="url(#silkBlue)" stroke="#f5faff" stroke-width="1.2" />
+            <polygon points="236,148 258,224 272,208 291,213 252,146" fill="url(#silkBlue)" stroke="#f5faff" stroke-width="1.2" />
+            <!-- Sheer Organza Tail -->
+            <polygon points="222,148 206,204 234,192 254,199 236,148" fill="#ffffff" opacity="0.78" />
+
+            <!-- Outer Soft-Blue Bow Loops -->
+            <path d="M225,136 C195,90 146,102 156,138 C164,166 202,158 225,142 Z" fill="url(#silkBlue)" stroke="#eef6ff" stroke-width="1.5" />
+            <path d="M229,136 C256,88 308,98 298,136 C290,166 250,158 229,142 Z" fill="url(#silkBlue)" stroke="#eef6ff" stroke-width="1.5" />
+
+            <!-- Lower Double Loops -->
+            <path d="M224,142 C188,138 152,162 174,182 C192,196 216,170 226,148 Z" fill="url(#silkBlueDark)" stroke="#e7f2fe" stroke-width="1.3" />
+            <path d="M230,142 C266,136 302,160 280,180 C262,196 238,170 228,148 Z" fill="url(#silkBlueDark)" stroke="#e7f2fe" stroke-width="1.3" />
+
+            <!-- Inner Silver Glitter Ribbon Bow -->
+            <path d="M225,138 C202,108 170,116 176,140 C181,158 208,152 225,142 Z" fill="url(#silverTrim)" stroke="#c5d6ea" stroke-width="1.1" />
+            <path d="M229,138 C252,106 284,114 278,138 C272,158 246,152 229,142 Z" fill="url(#silverTrim)" stroke="#c5d6ea" stroke-width="1.1" />
+
+            <!-- ================= SAPPHIRE DIAMOND BROOCH ================= -->
+            <g filter="url(#gemGlow)">
+              <!-- Diamond Halo Ring -->
+              <ellipse cx="227" cy="140" rx="19" ry="23" fill="#e5eef9" stroke="#9ab5d6" stroke-width="1.2" />
+              <!-- 14 Tiny Surrounding Diamonds -->
+              <g fill="#ffffff" stroke="#8fb0d6" stroke-width="0.6">
+                <circle cx="227" cy="118" r="2.6" />
+                <circle cx="236" cy="120" r="2.5" />
+                <circle cx="243" cy="127" r="2.5" />
+                <circle cx="245" cy="137" r="2.5" />
+                <circle cx="244" cy="147" r="2.5" />
+                <circle cx="238" cy="156" r="2.5" />
+                <circle cx="227" cy="161" r="2.6" />
+                <circle cx="216" cy="156" r="2.5" />
+                <circle cx="210" cy="147" r="2.5" />
+                <circle cx="209" cy="137" r="2.5" />
+                <circle cx="211" cy="127" r="2.5" />
+                <circle cx="218" cy="120" r="2.5" />
+              </g>
+              <!-- Faceted Oval Sapphire Center -->
+              <ellipse cx="227" cy="140" rx="12" ry="15.5" fill="url(#sapphireGem)" stroke="#d9ecff" stroke-width="1.3" />
+              <!-- Facet Reflections -->
+              <polygon points="227,127 234,134 232,147 227,152 221,147 220,134" fill="none" stroke="#7ec8ff" stroke-width="0.8" opacity="0.65" />
+              <ellipse cx="223" cy="133" rx="3.4" ry="5.2" transform="rotate(-18 223 133)" fill="#ffffff" opacity="0.72" />
+              <circle cx="231" cy="147" r="1.8" fill="#9be0ff" opacity="0.7" />
+              <!-- Hanging Teardrop Sapphire Pendant -->
+              <line x1="227" y1="162" x2="226" y2="168" stroke="#dceafa" stroke-width="1.6" />
+              <path d="M226,167 C221,174 221,181 226,182 C231,181 231,174 226,167 Z" fill="url(#sapphireGem)" stroke="#d8ecff" stroke-width="1" />
+            </g>
+          </g>
+        </svg>
+        <span class="gift-subhint">点击签收并拆开礼包</span>
+      </button>
+    </section>
+
+    <!-- Layer 4: 19 Pastel Wish Cards (Stack in Center -> Scatter to Perimeter) -->
+    <div id="cards-stage" class="cards-stage" aria-live="polite"></div>
+
+    <!-- Layer 5: Card Detail Lightbox (Click any card in scattered stage to read closely) -->
+    <div id="card-modal" class="card-modal" hidden>
+      <div id="card-modal-backdrop" class="card-modal-backdrop"></div>
+      <div id="card-modal-box" class="card-modal-box" role="dialog" aria-modal="true">
+        <div id="card-modal-text" class="card-modal-text"></div>
+        <div class="card-modal-tip">点击任意处返回星夜</div>
+      </div>
+    </div>
+
+    <!-- Layer 6: Final Stage Footer ("再拆一次" + "生日不该只有蛋糕，还有愿望与朋友") -->
+    <footer id="final-footer" class="final-footer" aria-hidden="true">
+      <button id="replay-btn" class="replay-btn" type="button">再拆一次</button>
+      <div id="quote-tagline" class="quote-tagline">生日不该只有蛋糕，还有愿望与朋友</div>
+    </footer>
+
+    <!-- Subtle Top-Right Hover Controls (Auto-fades so screen matches clean video 1:1) -->
+    <div class="mini-toolbar" aria-label="辅助控制">
+      <button id="music-btn" class="mini-btn active" type="button" title="背景八音盒开关">♪ 音乐</button>
+      <button id="edit-btn" class="mini-btn" type="button" title="自定义寿星、朋友昵称与祝福语">✎ 定制祝福</button>
+    </div>
+
+    <!-- Customization Drawer -->
+    <aside id="custom-drawer" class="custom-drawer" hidden>
+      <div class="drawer-head">
+        <h2>定制专属生日礼包</h2>
+        <button id="drawer-close" class="drawer-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="drawer-body">
+        <label class="field">
+          <span>开场礼包提示语</span>
+          <input id="inp-prompt" type="text" value="您有一份礼包待签收" />
+        </label>
+        <label class="field">
+          <span>右下角点题寄语</span>
+          <input id="inp-quote" type="text" value="生日不该只有蛋糕，还有愿望与朋友" />
+        </label>
+        <label class="field">
+          <span>便签署名模式（留空或填 ** 保持原片匿名感，也可填朋友昵称用逗号分隔）</span>
+          <input id="inp-senders" type="text" placeholder="例如：阿泽, 小林, 晓雯, 室友老张（默认 **）" />
+        </label>
+        <label class="field">
+          <span>自定义本地背景音乐（可选 MP3/M4A，默认内置温柔八音盒《生日快乐》）</span>
+          <input id="inp-bgm" type="file" accept="audio/*" />
+        </label>
+        <label class="field">
+          <span>朋友祝福便签（每行一条，格式 `署名：祝福内容`）</span>
+          <textarea id="inp-wishes" rows="9"></textarea>
+        </label>
+      </div>
+      <div class="drawer-foot">
+        <button id="btn-save-replay" class="primary-btn" type="button">保存并重新拆礼包</button>
+        <button id="btn-copy-link" class="ghost-btn" type="button">复制分享链接</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
