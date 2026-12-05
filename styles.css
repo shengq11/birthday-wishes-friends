@@ -1,0 +1,600 @@
+:root {
+  --bg-deep: #01030a;
+  --text-light: #f4f7fc;
+  --serif-cn: "Songti SC", "STSong", "Noto Serif SC", "SimSun", "PMingLiU", serif;
+  --kai-cn: "STKaiti", "Kaiti SC", "KaiTi", "FangSong", serif;
+  --round-cn: "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --fang-cn: "STFangsong", "FangSong", "Songti SC", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-light);
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 26% 78%, rgba(16, 36, 76, 0.28) 0%, rgba(4, 8, 20, 0.6) 42%, #010208 100%);
+}
+
+/* ================= CANVAS LAYERS ================= */
+#sky-canvas,
+#scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#sky-canvas {
+  z-index: 1;
+  pointer-events: none;
+}
+
+#scene-canvas {
+  z-index: 3;
+  cursor: grab;
+}
+
+#scene-canvas:active {
+  cursor: grabbing;
+}
+
+#app[data-stage="gift"] #scene-canvas,
+#app[data-stage="stacking"] #scene-canvas {
+  pointer-events: none;
+}
+
+/* ================= STAGE 1: GIFT BOX ================= */
+.gift-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vh, 32px);
+  transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-stage.is-opening {
+  opacity: 0;
+  transform: scale(1.16);
+  pointer-events: none;
+}
+
+.gift-stage[hidden] {
+  display: none !important;
+}
+
+.gift-prompt {
+  font-family: var(--serif-cn);
+  font-weight: 500;
+  font-size: clamp(24px, 2.75vw, 40px);
+  letter-spacing: 0.14em;
+  color: #f7faff;
+  text-shadow:
+    0 2px 14px rgba(145, 195, 255, 0.35),
+    0 0 32px rgba(96, 152, 230, 0.22);
+  animation: promptBreathe 3.2s ease-in-out infinite;
+  padding-left: 0.14em;
+}
+
+@keyframes promptBreathe {
+  0%, 100% {
+    opacity: 0.92;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.gift-box-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  outline: none;
+  padding: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-aura {
+  position: absolute;
+  width: clamp(230px, 28vw, 390px);
+  height: clamp(180px, 22vw, 300px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(145, 198, 255, 0.22) 0%, rgba(88, 146, 226, 0.08) 48%, transparent 74%);
+  filter: blur(12px);
+  pointer-events: none;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.gift-svg {
+  width: clamp(250px, 31vw, 430px);
+  height: auto;
+  animation: boxFloat 3.6s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.gift-box-btn:hover .gift-svg,
+.gift-box-btn:focus-visible .gift-svg {
+  transform: translateY(-7px) scale(1.035);
+  filter: drop-shadow(0 0 22px rgba(154, 206, 255, 0.42));
+}
+
+.gift-box-btn:hover .gift-aura {
+  transform: translate(-50%, -48%) scale(1.14);
+  opacity: 1;
+}
+
+.gift-box-btn:active .gift-svg {
+  transform: scale(0.96);
+}
+
+@keyframes boxFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-0.6deg);
+  }
+}
+
+.gift-subhint {
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: rgba(206, 226, 252, 0.56);
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.gift-box-btn:hover .gift-subhint {
+  color: rgba(232, 243, 255, 0.9);
+}
+
+/* ================= STAGE 2 & 3: PASTEL WISH CARDS ================= */
+.cards-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.wish-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(168px, 15.8vw, 244px);
+  min-height: clamp(40px, 4.5vh, 54px);
+  padding: clamp(7px, 0.72vw, 10px) clamp(10px, 1vw, 15px);
+  border-radius: 6px;
+  background: var(--card-bg, #f7c6cf);
+  color: var(--card-ink, #22242c);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.5),
+    0 2px 5px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.44;
+  font-size: clamp(10.5px, 0.86vw, 13.5px);
+  letter-spacing: 0.025em;
+  transform: translate(-50%, -50%) translate3d(var(--tx, 0px), var(--ty, 0px), 0) rotate(var(--rot, 0deg)) scale(var(--sc, 0.88));
+  opacity: 0;
+  transition:
+    transform 1.05s cubic-bezier(0.2, 0.9, 0.24, 1),
+    opacity 0.18s ease,
+    box-shadow 0.3s ease;
+  will-change: transform, opacity;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.wish-card.is-visible {
+  opacity: 1;
+}
+
+/* While stacked in center, make cards slightly larger like the video */
+.wish-card.is-stacked {
+  width: clamp(250px, 24.5vw, 370px);
+  min-height: clamp(56px, 6.6vh, 76px);
+  font-size: clamp(13px, 1.15vw, 17.5px);
+}
+
+.wish-card.is-scattered:hover {
+  z-index: 40 !important;
+  transform: translate(-50%, -50%) translate3d(var(--tx, 0px), calc(var(--ty, 0px) - 5px), 0) rotate(0deg) scale(1.08);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.62),
+    0 0 20px rgba(255, 255, 255, 0.24);
+}
+
+/* Varied Chinese calligraphy/serif/rounded font styles as seen in original video */
+.wish-card.font-song {
+  font-family: var(--serif-cn);
+  font-weight: 500;
+}
+
+.wish-card.font-kai {
+  font-family: var(--kai-cn);
+  font-weight: 500;
+}
+
+.wish-card.font-round {
+  font-family: var(--round-cn);
+  font-weight: 600;
+}
+
+.wish-card.font-fang {
+  font-family: var(--fang-cn);
+  font-weight: 600;
+}
+
+.wish-card-inner {
+  width: 100%;
+  word-break: break-word;
+}
+
+/* ================= CARD DETAIL LIGHTBOX ================= */
+.card-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-modal[hidden] {
+  display: none !important;
+}
+
+.card-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 5, 15, 0.66);
+  backdrop-filter: blur(6px);
+}
+
+.card-modal-box {
+  position: relative;
+  z-index: 1;
+  width: min(88vw, 480px);
+  padding: 32px 30px 24px;
+  border-radius: 12px;
+  background: var(--modal-bg, #fde2e6);
+  color: #1f222b;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  text-align: center;
+  animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.card-modal-text {
+  font-family: var(--kai-cn);
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.75;
+  letter-spacing: 0.05em;
+}
+
+.card-modal-tip {
+  margin-top: 18px;
+  font-size: 12px;
+  color: rgba(32, 36, 46, 0.52);
+  letter-spacing: 0.08em;
+}
+
+/* ================= STAGE 5: FOOTER ("再拆一次" & QUOTE) ================= */
+.final-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92px;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s;
+}
+
+.final-footer.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.replay-btn {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 3.6vh, 38px);
+  transform: translateX(-50%);
+  pointer-events: auto;
+  padding: 9px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 182, 232, 0.28);
+  background: rgba(13, 23, 44, 0.78);
+  backdrop-filter: blur(8px);
+  color: rgba(226, 236, 252, 0.92);
+  font-size: 13.5px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.replay-btn:hover {
+  background: rgba(24, 42, 78, 0.92);
+  border-color: rgba(182, 212, 255, 0.58);
+  color: #ffffff;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.replay-btn:active {
+  transform: translateX(-50%) scale(0.96);
+}
+
+.quote-tagline {
+  position: absolute;
+  right: clamp(18px, 2.8vw, 46px);
+  bottom: clamp(20px, 3.2vh, 34px);
+  font-family: var(--serif-cn);
+  font-size: clamp(13px, 1.18vw, 18px);
+  letter-spacing: 0.08em;
+  color: rgba(232, 239, 250, 0.82);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* ================= SUBTLE TOP-RIGHT TOOLBAR & DRAWER ================= */
+.mini-toolbar {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 25;
+  display: flex;
+  gap: 8px;
+  opacity: 0.26;
+  transition: opacity 0.3s ease;
+}
+
+.mini-toolbar:hover,
+.mini-toolbar:focus-within {
+  opacity: 1;
+}
+
+.mini-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(175, 204, 245, 0.24);
+  background: rgba(9, 16, 32, 0.65);
+  backdrop-filter: blur(8px);
+  color: rgba(226, 237, 252, 0.85);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mini-btn:hover {
+  border-color: rgba(195, 220, 255, 0.55);
+  color: #ffffff;
+  background: rgba(18, 32, 62, 0.85);
+}
+
+.mini-btn.active {
+  border-color: rgba(145, 198, 255, 0.5);
+  color: #cfe6ff;
+}
+
+.custom-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(92vw, 410px);
+  z-index: 60;
+  background: rgba(9, 14, 28, 0.95);
+  border-left: 1px solid rgba(154, 190, 240, 0.22);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -18px 0 50px rgba(0, 0, 0, 0.7);
+  animation: slideInRight 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.custom-drawer[hidden] {
+  display: none !important;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-head {
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(154, 190, 240, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #eef5ff;
+}
+
+.drawer-close {
+  background: transparent;
+  border: none;
+  color: rgba(220, 232, 250, 0.72);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span {
+  font-size: 12.5px;
+  color: rgba(202, 219, 245, 0.8);
+}
+
+.field input[type="text"],
+.field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 182, 232, 0.24);
+  background: rgba(4, 8, 18, 0.78);
+  color: #f2f7ff;
+  font-size: 13px;
+  line-height: 1.5;
+  font-family: inherit;
+  outline: none;
+}
+
+.field input[type="text"]:focus,
+.field textarea:focus {
+  border-color: rgba(142, 196, 255, 0.72);
+}
+
+.field input[type="file"] {
+  font-size: 12px;
+  color: rgba(208, 224, 248, 0.82);
+}
+
+.drawer-foot {
+  padding: 14px 20px 18px;
+  border-top: 1px solid rgba(154, 190, 240, 0.14);
+  display: flex;
+  gap: 10px;
+}
+
+.primary-btn,
+.ghost-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.primary-btn {
+  border: 1px solid rgba(145, 198, 255, 0.5);
+  background: linear-gradient(135deg, #285596, #1b3b6f);
+  color: #ffffff;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.12);
+}
+
+.ghost-btn {
+  border: 1px solid rgba(154, 190, 240, 0.28);
+  background: rgba(16, 27, 50, 0.7);
+  color: #dbeaff;
+}
+
+.ghost-btn:hover {
+  background: rgba(28, 46, 82, 0.85);
+}
+
+/* ================= MOBILE RESPONSIVE ADAPTATION ================= */
+@media (max-width: 768px) {
+  .wish-card {
+    width: clamp(132px, 38vw, 175px);
+    min-height: 40px;
+    padding: 6px 9px;
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+
+  .wish-card.is-stacked {
+    width: min(74vw, 270px);
+    min-height: 54px;
+    font-size: 13px;
+  }
+
+  .final-footer {
+    height: 112px;
+  }
+
+  .replay-btn {
+    bottom: 48px;
+    padding: 8px 20px;
+    font-size: 12.5px;
+  }
+
+  .quote-tagline {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 16px;
+    width: 92vw;
+    text-align: center;
+    font-size: 12.5px;
+  }
+}
