@@ -93,9 +93,7 @@ body {
   font-size: clamp(24px, 2.75vw, 40px);
   letter-spacing: 0.14em;
   color: #f7faff;
-  text-shadow:
-    0 2px 14px rgba(145, 195, 255, 0.35),
-    0 0 32px rgba(96, 152, 230, 0.22);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
   animation: promptBreathe 3.2s ease-in-out infinite;
   padding-left: 0.14em;
 }
@@ -148,7 +146,6 @@ body {
 .gift-box-btn:hover .gift-svg,
 .gift-box-btn:focus-visible .gift-svg {
   transform: translateY(-7px) scale(1.035);
-  filter: drop-shadow(0 0 22px rgba(154, 206, 255, 0.42));
 }
 
 .gift-box-btn:hover .gift-aura {
