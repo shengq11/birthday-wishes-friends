@@ -100,9 +100,7 @@ body {
   font-size: clamp(24px, 2.75vw, 40px);
   letter-spacing: 0.14em;
   color: #f7faff;
-  text-shadow:
-    0 2px 14px rgba(145, 195, 255, 0.35),
-    0 0 32px rgba(96, 152, 230, 0.22);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
   animation: promptBreathe 3.2s ease-in-out infinite;
   padding-left: 0.14em;
 }
@@ -155,7 +153,6 @@ body {
 .gift-box-btn:hover .gift-svg,
 .gift-box-btn:focus-visible .gift-svg {
   transform: translateY(-7px) scale(1.035);
-  filter: drop-shadow(0 0 22px rgba(154, 206, 255, 0.42));
 }
 
 .gift-box-btn:hover .gift-aura {
@@ -627,8 +624,7 @@ body {
           <defs>
             <!-- Drop shadow -->
             <filter id="boxShadow" x="-18%" y="-15%" width="136%" height="140%">
-              <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#050b1d" flood-opacity="0.78" />
-              <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#8abcf2" flood-opacity="0.22" />
+              <feDropShadow dx="0" dy="20" stdDeviation="16" flood-color="#000000" flood-opacity="0.72" />
             </filter>
             <filter id="gemGlow" x="-40%" y="-40%" width="180%" height="180%">
               <feGaussianBlur stdDeviation="4.5" result="blur" />
