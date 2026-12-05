@@ -7,28 +7,28 @@
    * ========================================================================= */
   const DEFAULT_CARDS = [
     // Top-left & Left column (top -> bottom, cleanly spaced on outer perimeter)
-    { text: "**：愿清风伴行，尘事轻浅，\n寻常朝暮，皆有温柔可栖。", color: "#f6b8c1", font: "font-kai", px: 0.175, py: 0.052, rot: -1.6 },
-    { text: "**：愿行至何处，都有清风相候，\n繁花相迎，不负奔赴。", color: "#b6ebd4", font: "font-round", px: 0.142, py: 0.195, rot: 3.0 },
-    { text: "**：愿良辰不迫，琐事不缠，\n日子清宁，久无烦忧。", color: "#a5cdf0", font: "font-round", px: 0.125, py: 0.325, rot: -3.5 },
-    { text: "**：愿不必强求圆满，\n自有细碎美好，岁岁相伴身旁。", color: "#cbbaf2", font: "font-song", px: 0.118, py: 0.422, rot: -1.1 },
-    { text: "**：愿走遍江河万里，\n衣裁星辰，心中热爱永不褪色。", color: "#f4b9c8", font: "font-kai", px: 0.138, py: 0.525, rot: 1.1 },
-    { text: "**：愿相逢有幸，别离安然，\n往后岁月，多是顺意。", color: "#ebc2eb", font: "font-round", px: 0.118, py: 0.630, rot: 2.0 },
-    { text: "**：愿春风解意，消解万\n般愁绪，日日得见欢喜。", color: "#a8e1e4", font: "font-round", px: 0.128, py: 0.722, rot: 1.4 },
-    { text: "**：愿眼底常存清光，\n前路少遇荆棘，归途总有暖意。", color: "#d4f09d", font: "font-kai", px: 0.215, py: 0.892, rot: -2.2 },
+    { text: "挚友：愿清风伴行，尘事轻浅，\n寻常朝暮，皆有温柔可栖。", color: "#f6b8c1", font: "font-kai", px: 0.175, py: 0.052, rot: -1.6 },
+    { text: "老友：愿行至何处，都有清风相候，\n繁花相迎，不负奔赴。", color: "#b6ebd4", font: "font-round", px: 0.142, py: 0.195, rot: 3.0 },
+    { text: "知己：愿良辰不迫，琐事不缠，\n日子清宁，久无烦忧。", color: "#a5cdf0", font: "font-round", px: 0.125, py: 0.325, rot: -3.5 },
+    { text: "好友：愿不必强求圆满，\n自有细碎美好，岁岁相伴身旁。", color: "#cbbaf2", font: "font-song", px: 0.118, py: 0.422, rot: -1.1 },
+    { text: "同路人：愿走遍江河万里，\n衣裁星辰，心中热爱永不褪色。", color: "#f4b9c8", font: "font-kai", px: 0.138, py: 0.525, rot: 1.1 },
+    { text: "老朋友：愿相逢有幸，别离安然，\n往后岁月，多是顺意。", color: "#ebc2eb", font: "font-round", px: 0.118, py: 0.630, rot: 2.0 },
+    { text: "小熊朋友：愿春风解意，消解万\n般愁绪，日日得见欢喜。", color: "#a8e1e4", font: "font-round", px: 0.128, py: 0.722, rot: 1.4 },
+    { text: "同行者：愿眼底常存清光，\n前路少遇荆棘，归途总有暖意。", color: "#d4f09d", font: "font-kai", px: 0.215, py: 0.892, rot: -2.2 },
 
     // Top-center & Top-right
-    { text: "**：山途漫漫，祝君心有闲云，\n不困纷扰，自在从容。", color: "#f5c58e", font: "font-song", px: 0.395, py: 0.074, rot: -4.0 },
-    { text: "**：愿岁岁风禾尽起，\n所想有期，所遇皆为良善。", color: "#f7e08b", font: "font-round", px: 0.585, py: 0.042, rot: 0.8 },
-    { text: "**：且借天边月色，遥祝君安，\n万事缓缓，无悔无憾。", color: "#f6e59c", font: "font-kai", px: 0.745, py: 0.048, rot: -2.9 },
+    { text: "远方的朋友：山途漫漫，祝君心有闲云，\n不困纷扰，自在从容。", color: "#f5c58e", font: "font-song", px: 0.395, py: 0.074, rot: -4.0 },
+    { text: "好朋友：愿岁岁风禾尽起，\n所想有期，所遇皆为良善。", color: "#f7e08b", font: "font-round", px: 0.585, py: 0.042, rot: 0.8 },
+    { text: "星辰信使：且借天边月色，遥祝君安，\n万事缓缓，无悔无憾。", color: "#f6e59c", font: "font-kai", px: 0.745, py: 0.048, rot: -2.9 },
 
     // Right column (top -> bottom, cleanly spaced on outer perimeter)
-    { text: "**：世事浮沉，盼君守住心\n中一方静土，喜乐自洽。", color: "#b6e6ea", font: "font-song", px: 0.858, py: 0.168, rot: -1.5 },
-    { text: "**：长路浩浩，远寄安康；\n足音笃远，岁岁常安。", color: "#b8c7ef", font: "font-kai", px: 0.892, py: 0.285, rot: -2.5 },
-    { text: "**：朝来观霞，暮来听风，\n愿你余生多得这般清闲。", color: "#dfb5ef", font: "font-round", px: 0.882, py: 0.395, rot: -4.1 },
-    { text: "**：人间烟火错落，\n愿你拾取温暖，淡忘愁苦。", color: "#f4becb", font: "font-song", px: 0.882, py: 0.535, rot: 1.7 },
-    { text: "**：船到桥头有岸，\n梦似长风有归，愿你常有安途。", color: "#a9e8c8", font: "font-round", px: 0.888, py: 0.635, rot: -2.6 },
-    { text: "**：岁月漫行，愿你持一份澄澈，\n所行之处，尽是春光。", color: "#cde2f5", font: "font-song", px: 0.862, py: 0.735, rot: 2.2 },
-    { text: "**：浮生匆忙，惟愿你三餐温软，\n四时安宁，心事从容。", color: "#aae8b0", font: "font-round", px: 0.715, py: 0.878, rot: -3.1 }
+    { text: "故友：世事浮沉，盼君守住心\n中一方静土，喜乐自洽。", color: "#b6e6ea", font: "font-song", px: 0.858, py: 0.168, rot: -1.5 },
+    { text: "旧友：长路浩浩，远寄安康；\n足音笃远，岁岁常安。", color: "#b8c7ef", font: "font-kai", px: 0.892, py: 0.285, rot: -2.5 },
+    { text: "温暖的人：朝来观霞，暮来听风，\n愿你余生多得这般清闲。", color: "#dfb5ef", font: "font-round", px: 0.882, py: 0.395, rot: -4.1 },
+    { text: "身边人：人间烟火错落，\n愿你拾取温暖，淡忘愁苦。", color: "#f4becb", font: "font-song", px: 0.882, py: 0.535, rot: 1.7 },
+    { text: "损友：船到桥头有岸，\n梦似长风有归，愿你常有安途。", color: "#a9e8c8", font: "font-round", px: 0.888, py: 0.635, rot: -2.6 },
+    { text: "惦记你的人：岁月漫行，愿你持一份澄澈，\n所行之处，尽是春光。", color: "#cde2f5", font: "font-song", px: 0.862, py: 0.735, rot: 2.2 },
+    { text: "陪你庆生的人：浮生匆忙，惟愿你三餐温软，\n四时安宁，心事从容。", color: "#aae8b0", font: "font-round", px: 0.715, py: 0.878, rot: -3.1 }
   ];
 
   /* =========================================================================
@@ -66,7 +66,7 @@
   const btnCopyLink = document.getElementById("btn-copy-link");
 
   const config = {
-    prompt: "您有一份礼包待签收",
+    prompt: "祝今天的寿星 · 有一份生日礼包待签收",
     quote: "生日不该只有蛋糕，还有愿望与朋友",
     senders: [],
     wishes: DEFAULT_CARDS.map((c) => c.text)
@@ -137,7 +137,7 @@
       let raw = config.wishes[idx % config.wishes.length] || base.text;
       if (config.senders.length > 0) {
         const sender = config.senders[idx % config.senders.length];
-        raw = raw.replace(/^\*\*[:：]/, `${sender}：`);
+        raw = raw.replace(/^[^：:\n]{1,10}[:：]/, `${sender}：`);
       }
       // Wrap nicely into 2 lines if user entered single long line
       if (!raw.includes("\n") && raw.length > 16) {
@@ -1397,7 +1397,7 @@
   });
 
   function applyDrawerInputs() {
-    config.prompt = inpPrompt.value.trim() || "您有一份礼包待签收";
+    config.prompt = inpPrompt.value.trim() || "祝今天的寿星 · 有一份生日礼包待签收";
     config.quote = inpQuote.value.trim() || "生日不该只有蛋糕，还有愿望与朋友";
     config.senders = inpSenders.value
       .split(/[,，]/)
@@ -1420,7 +1420,7 @@
   btnCopyLink.addEventListener("click", async () => {
     applyDrawerInputs();
     const url = new URL(window.location.href.split("?")[0]);
-    if (config.prompt !== "您有一份礼包待签收") url.searchParams.set("p", config.prompt);
+    if (config.prompt !== "祝今天的寿星 · 有一份生日礼包待签收") url.searchParams.set("p", config.prompt);
     if (config.quote !== "生日不该只有蛋糕，还有愿望与朋友") url.searchParams.set("q", config.quote);
     if (config.senders.length) url.searchParams.set("s", config.senders.join(","));
     try {
